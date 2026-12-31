@@ -1,0 +1,20 @@
+[
+  {
+    "id": 101,
+    "name": "Laptop",
+    "price": 55000,
+    "manufacturer": "Dell"
+  },
+  {
+    "id": 102,
+    "name": "Mobile",
+    "price": 25000,
+    "manufacturer": "Samsung"
+  },
+  {
+    "id": 103,
+    "name": "Tablet",
+    "price": 30000,
+    "manufacturer": "Apple"
+  }
+]

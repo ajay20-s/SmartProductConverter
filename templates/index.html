@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Product Converter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">SP</div>
+  <div><strong>Smart Product Converter</strong><small>XML · XSD · JSON · XMI</small></div>
+  <span class="top-pill">DEMO</span>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">PRODUCT DATA EXCHANGE</p>
+      <h1>Understand data.<br><em>Validate structure.</em> Exchange formats.</h1>
+      <p class="hero-copy">A compact workspace to manage product records, validate XML against a schema, convert formats and inspect a UML model exchange file.</p>
+    </div>
+    <div class="hero-card"><span class="hero-icon">⌘</span><b>4 concepts</b><span>One practical demonstration</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Application sections">
+    <button class="tab active" data-tab="products">01&nbsp; Products</button>
+    <button class="tab" data-tab="validator">02&nbsp; XSD Validator</button>
+    <button class="tab" data-tab="converter">03&nbsp; Converter</button>
+    <button class="tab" data-tab="xmi">04&nbsp; XMI Explorer</button>
+  </nav>
+
+  <section class="panel active" id="products">
+    <div class="section-heading"><div><p class="eyebrow">XML ELEMENTS & ATTRIBUTES</p><h2>Product manager</h2><p>Add a record, then generate its XML representation.</p></div><span class="tag">CREATE · READ · DELETE</span></div>
+    <form id="product-form" class="form-row">
+      <label>Product name<input id="p-name" placeholder="e.g. Laptop" required minlength="3"></label>
+      <label>Price<input id="p-price" type="number" min="0.01" step="0.01" placeholder="55000" required></label>
+      <label>Manufacturer<input id="p-maker" placeholder="e.g. Dell" required></label>
+      <button class="primary" type="submit">＋ Add product</button>
+    </form>
+    <div id="product-message" class="message" aria-live="polite"></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>PRODUCT</th><th>PRICE</th><th>MANUFACTURER</th><th></th></tr></thead><tbody id="product-rows"></tbody></table></div>
+    <div class="subheading"><div><h3>Generated XML</h3><p>Product ID is represented as an attribute; other values are child elements.</p></div><button class="secondary" id="refresh-xml">Refresh XML</button></div>
+    <pre class="codebox" id="generated-xml"></pre>
+  </section>
+
+  <section class="panel" id="validator">
+    <div class="section-heading"><div><p class="eyebrow">SCHEMA-BASED VALIDATION</p><h2>XML validator</h2><p>Check whether an XML document follows the rules defined in the XSD.</p></div><span class="tag">XML + XSD</span></div>
+    <div class="editor-grid">
+      <label class="editor-label">XML input<textarea id="validate-input" spellcheck="false"></textarea></label>
+      <div class="side-note"><b>Schema rules</b><ul><li>Each product needs an ID attribute.</li><li>Name must contain at least 3 characters.</li><li>Price must be a decimal greater than zero.</li><li>Elements must appear in the defined order.</li></ul><button class="primary full" id="validate-btn">Validate XML</button><div id="validation-result" class="result-box">Validation result will appear here.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="converter">
+    <div class="section-heading"><div><p class="eyebrow">DATA INTEROPERABILITY</p><h2>Format converter</h2><p>Convert structured product data between XML and JSON.</p></div><span class="tag">PARSE · SERIALIZE</span></div>
+    <div class="converter-actions"><button class="primary" id="xml-json">XML → JSON</button><button class="secondary" id="json-xml">JSON → XML</button></div>
+    <div class="editor-grid">
+      <label class="editor-label">Input<textarea id="convert-input" spellcheck="false"></textarea></label>
+      <label class="editor-label">Output<pre class="codebox output-box" id="convert-output">Converted data will appear here.</pre></label>
+    </div>
+    <p id="convert-message" class="message" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="xmi">
+    <div class="section-heading"><div><p class="eyebrow">UML MODEL INTERCHANGE</p><h2>XMI explorer</h2><p>Inspect a sample XMI document and view its model classes and attributes.</p></div><span class="tag">UML · XMI</span></div>
+    <div class="xmi-intro"><div class="xmi-symbol">◇</div><div><b>ProductDataModel</b><p>XMI is an XML-based standard for exchanging model information between compatible modelling tools. This demo reads a small illustrative XMI sample.</p></div><button class="primary" id="inspect-xmi">Inspect sample</button></div>
+    <div id="xmi-result" class="class-grid"><div class="empty-state">Click “Inspect sample” to display the model.</div></div>
+    <div class="notice"><b>Interview note:</b> XMI files can differ depending on the UML tool and version. This explorer demonstrates the basic idea using a small sample, not every possible XMI dialect.</div>
+  </section>
+
+  <footer><span>Smart Product Converter</span><span>Built to demonstrate practical data exchange concepts</span></footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>

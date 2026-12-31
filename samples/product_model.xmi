@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001"
+         xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="model1" name="ProductDataModel">
+    <uml:packagedElement xmi:type="uml:Class" xmi:id="class1" name="Product">
+      <uml:ownedAttribute xmi:id="attr1" name="id"/>
+      <uml:ownedAttribute xmi:id="attr2" name="name"/>
+      <uml:ownedAttribute xmi:id="attr3" name="price"/>
+      <uml:ownedAttribute xmi:id="attr4" name="manufacturer"/>
+    </uml:packagedElement>
+    <uml:packagedElement xmi:type="uml:Class" xmi:id="class2" name="Manufacturer">
+      <uml:ownedAttribute xmi:id="attr5" name="name"/>
+    </uml:packagedElement>
+  </uml:Model>
+</xmi:XMI>
